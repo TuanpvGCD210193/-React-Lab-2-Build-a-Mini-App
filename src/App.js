@@ -1,23 +1,27 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
 import './App.css';
+import { FAQS } from './data/faqs'; 
+import SearchBar from './components/SearchBar';
+import FAQList from './components/FAQList';
+
+import { useFaqSearch } from './hooks/useFaqSearch';
 
 function App() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const top3Faqs = useFaqSearch(FAQS, searchQuery);
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className="container">
+        <header className="app-header">
+          <h2>Hệ thống UniFAQ 🚀</h2>
+          <p>Tìm kiếm câu hỏi thường gặp nhanh nhất.</p>
+        </header>
+        <SearchBar 
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+        />
+        <FAQList faqs={top3Faqs} />
+      </div>
     </div>
   );
 }

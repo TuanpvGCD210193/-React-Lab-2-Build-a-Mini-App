@@ -1,38 +1,143 @@
+/* src/App.css */
+
+/* --- Cài đặt chung --- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #f4f7f6;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+
 .App {
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px; /* Giới hạn chiều rộng cho dễ đọc */
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  padding: 25px;
   text-align: center;
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+.app-header p {
+  margin: 5px 0 0;
+  font-size: 1rem;
+  opacity: 0.9;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* --- SearchBar --- */
+.search-bar {
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-bottom: 1px solid #e0e0e0;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.search-input {
+  width: 100%;
+  padding: 15px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box; /* Quan trọng để padding không làm vỡ layout */
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+/* --- FAQList --- */
+.faq-list {
+  padding: 20px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.no-results {
+  text-align: center;
+  color: #888;
+  padding: 30px 0;
+  font-style: italic;
+}
+
+/* --- FAQItem --- */
+.faq-item {
+  border-bottom: 1px solid #eee;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+}
+.faq-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.faq-question {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between; /* Đẩy icon qua phải */
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 10px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  text-align: left;
 }
 
-.App-link {
-  color: #61dafb;
+.faq-question:hover {
+  color: #0056b3;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.faq-toggle-icon {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #007bff;
+  transition: transform 0.2s ease-in-out;
+}
+/* Xoay icon khi mở */
+.faq-item.open .faq-toggle-icon {
+  transform: rotate(45deg);
+  color: #dc3545; /* Đổi màu khi mở (dấu X) */
+}
+/* Chỉnh lại icon + thành X */
+.faq-item.open .faq-toggle-icon {
+  content: '×'; /* Dấu X */
+  transform: scale(1.2);
+}
+.faq-item:not(.open) .faq-toggle-icon {
+  content: '+'; /* Dấu + */
+}
+
+
+.faq-answer {
+  padding: 10px 5px;
+  color: #555;
+  line-height: 1.6;
+  border-left: 3px solid #007bff;
+  background-color: #fdfdfd;
+  margin-left: 5px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
