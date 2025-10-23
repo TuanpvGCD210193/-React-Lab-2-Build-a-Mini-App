@@ -13,8 +13,8 @@ function App() {
     <div className="App">
       <div className="container">
         <header className="app-header">
-          <h2>Hệ thống UniFAQ 🚀</h2>
-          <p>Tìm kiếm câu hỏi thường gặp nhanh nhất.</p>
+          <h2>System UniFAQ 🚀</h2> 
+          <p>Searching for Information instanly</p>
         </header>
         <SearchBar 
           searchQuery={searchQuery}
